@@ -12,12 +12,13 @@ public class Cohesion
         {
             if (flockAgent != myAgent)
             {
-                if (Vector2.Distance(myAgent.pos, flockAgent.pos) < myAgent.awarenessRadius)
+                if (Vector2.Distance(myAgent.pos, flockAgent.pos) < myAgent.awarenessRadius) // Checks if other agent is within range
                 {
+                    // Accumulatates positions of neigbours within the awareness radius
                     cohesVec.x += flockAgent.pos.x;
                     cohesVec.y += flockAgent.pos.y;
 
-                    if (!myAgent.neighbours.Contains(flockAgent))
+                    if (!myAgent.neighbours.Contains(flockAgent)) // Adds the neigbour if not already within list
                     {
                         myAgent.neighbours.Add(flockAgent);
                     }
@@ -26,13 +27,14 @@ public class Cohesion
 
             }
         }
-
+        // If there are no neighbours return vector
         if (myAgent.neighbours.Count == 0)
             return cohesVec;
-
+        // Takes the average positions to determine the center of mass
         cohesVec.x /= myAgent.neighbours.Count;
         cohesVec.y /= myAgent.neighbours.Count;
 
+        // Moves the agent toward the center of mass
         cohesVec -= myAgent.pos;
         cohesVec.Normalize();
         

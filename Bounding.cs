@@ -6,24 +6,22 @@ public class Bounding
     public static Vector2 ComputeBounding(FlockingAgent agent, Vector3 center, float radius, float maxBoundingVelocity)
     {
         Vector2 boundVec = Vector2.zero;
+        float threshold = 0.8f; // Starts constraints at 80 percent through
 
         float distanceToCenter = Vector3.Distance(agent.transform.position, center);
+        float t = distanceToCenter / radius;
 
-
-        float boundingFactor = (distanceToCenter / radius);
-
-        if (boundingFactor > 1)
+        // If agent is outside the inner buffer zone
+        if (t > threshold)
         {
-            boundingFactor = 1;
-        }
-        else if (boundingFactor < 0)
-        {
-            boundingFactor = 0;
-        }
+            // Determine the force from 0 to 1 at radius edge
+            float boundingFactor = (t - threshold) / (1 - threshold);
+            boundingFactor = Mathf.Clamp01(boundingFactor);
 
-
-        Vector2 directionToCenter = ((Vector2)center - (Vector2)agent.transform.position).normalized;
-        boundVec += (directionToCenter * maxBoundingVelocity) * boundingFactor;
+            // Calculate direction and apply force
+            Vector2 directionToCenter = ((Vector2)center - (Vector2)agent.transform.position).normalized;
+            boundVec = directionToCenter * maxBoundingVelocity * boundingFactor;
+        }
 
         return boundVec;
     }

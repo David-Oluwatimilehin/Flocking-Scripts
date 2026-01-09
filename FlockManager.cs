@@ -7,7 +7,7 @@ using UnityEngine.Windows.Speech;
 
 public class FlockManager : MonoBehaviour
 {
-    
+    // Bunch of settings for the simulation
     private Vector2 spawnPos;
         
     [Header("Initialisation")]
@@ -52,7 +52,7 @@ public class FlockManager : MonoBehaviour
     private void InitialiseFlock()
     {
         agentArray = new FlockingAgent[amountOfAgents];
-
+        // Creates an  aray full of agents with randomised positions and velocities
         for (int i = 0;i<amountOfAgents; i++)
         {
             spawnPos += (Vector2)t.position;
@@ -78,7 +78,7 @@ public class FlockManager : MonoBehaviour
             var seper = Seperation.CalculateSeperation(agent, agentArray);
             var bounds = Bounding.ComputeBounding(agent,transform.position,boundingVolume,maxSpeed);
 
-
+            // Adds random weighting the application of the forces to the velocity. 
             agent.vel.x += (align.x * AlignmmentWeight* Random.Range(randWeightOne, randWeightTwo)) + 
                 (cohes.x * CohesionWeight  * Random.Range(randWeightOne, randWeightTwo)) + 
                 (seper.x * SeperationWeight * Random.Range(randWeightOne,randWeightTwo) + 
@@ -90,6 +90,7 @@ public class FlockManager : MonoBehaviour
 
             agent.speed = Mathf.Sqrt((agent.vel.x * agent.vel.x) + (agent.vel.y * agent.vel.y));
 
+            // Accelerates and decellerates the agents as need should they be go too fast or slow
             if (agent.speed < minSpeed)
             {
                 agent.vel.x = (agent.vel.x / agent.speed) * minSpeed;
@@ -107,7 +108,7 @@ public class FlockManager : MonoBehaviour
 
     void OnDrawGizmos()
     {
-        
+        // Draws boundaries and agent awareness radii for debugging purposes
         if (ShowSpawnRadius)
         {
             Gizmos.color = Color.blue;

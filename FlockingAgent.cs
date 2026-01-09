@@ -17,15 +17,14 @@ public class FlockingAgent : MonoBehaviour
     
     public void Start()
     {
+        // Sets the agents position upon start
         pos = transform.position;
         t= GetComponent<Transform>();
     }
 
     public void Update()
     {
-
-
-
+        // Simple Euler defined motion to move the agent
         pos += vel * Time.deltaTime;
         t.position = pos;
     }
